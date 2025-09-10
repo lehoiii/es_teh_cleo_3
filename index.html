@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Es Teh Cleo</title>
+
+  <!-- Google Fonts Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome CDN for icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-pV9Kzv4npHoWLsnNyP8nX7mjfEckcHHDqcEaJm1qxzt5BqT0HuERX5O74pKvP8hhf9yuPrdQem5D4IeV3JrjDQ=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+  <!-- Link ke CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mulai dari sini adalah konten HTML utama -->
+  <!-- Paste seluruh isi <body> dari kode HTML kamu sebelumnya (sudah disertakan sebelumnya) -->
+  <!-- Sudah lengkap, tidak perlu diubah -->
+
+  <header>
+    <h1><i class="fas fa-mug-hot"></i> Es Teh Cleo</h1>
+    <p><i class="fas fa-ice-cream"></i> Segarnya Bikin Nagih!</p>
+  </header>
+
+  <!-- Navigation Menu -->
+  <div id="navMenu">
+    <button class="btn" onclick="kembaliKeBeranda()">
+      <i class="fas fa-home"></i> Beranda
+    </button>
+    <button class="btn" onclick="showOrders()">
+      <i class="fas fa-list"></i> Lihat Pesanan
+    </button>
+  </div>
+
+  <!-- Product Section -->
+  <main id="productSection">
+    <!-- Produk 1 -->
+    <div class="product" tabindex="0" aria-label="Es Teh Original">
+      <img src="https://image.idntimes.com/post/20220926/delish-210419-iced-tea-02-landscape-jg-1619020612-cc671cedf266ace6d3b2d7ac6ee14e58.jpg?tr=w-1200,f-webp,q-75&width=1200&format=webp&quality=75" alt="Es Teh Original" />
+      <h2><i class="fas fa-glass-whiskey"></i> Es Teh Original</h2>
+      <p>Kesegaran teh asli dengan es batu yang dingin menyegarkan.</p>
+      <div class="price">Rp 5.000</div>
+      <button class="btn-order" onclick="tampilkanForm('Es Teh Original')">Pesan Sekarang</button>
+    </div>
+
+    <!-- Produk 2 -->
+    <div class="product" tabindex="0" aria-label="Es Teh Lemon">
+      <img src="https://asset-2.tribunnews.com/jogja/foto/bank/images/4-resep-varian-es-teh-untuk-buka-puasa-ada-dari-lemon-tea-sampai-thai-tea.jpg" alt="Es Teh Lemon" />
+      <h2><i class="fas fa-lemon"></i> Es Teh Lemon</h2>
+      <p>Perpaduan teh dan lemon segar yang bikin hari makin ceria.</p>
+      <div class="price">Rp 7.000</div>
+      <button class="btn-order" onclick="tampilkanForm('Es Teh Lemon')">Pesan Sekarang</button>
+    </div>
+
+    <!-- Produk 3 -->
+    <div class="product" tabindex="0" aria-label="Es Teh Susu">
+      <img src="https://mymilk.com/uploads/2016/12/Resep-Minuman-Segar.jpg" alt="Es Teh Susu" />
+      <h2><i class="fas fa-cup-straw"></i> Es Teh Susu</h2>
+      <p>Campuran teh dan susu manis yang lembut dan menyegarkan.</p>
+      <div class="price">Rp 8.000</div>
+      <button class="btn-order" onclick="tampilkanForm('Es Teh Susu')">Pesan Sekarang</button>
+    </div>
+  </main>
+
+  <!-- Form Pemesanan -->
+  <div id="orderForm" aria-live="polite" aria-labelledby="orderFormTitle" role="region">
+    <h2 id="orderFormTitle"><i class="fas fa-pen"></i> Form Pemesanan</h2>
+    <form id="formPesan" onsubmit="return prosesPesanan(event)">
+      <input type="hidden" id="namaProduk" name="namaProduk" />
+      <label for="alamat">Alamat Pengiriman:</label>
+      <input type="text" id="alamat" name="alamat" placeholder="Masukkan alamat lengkap" required autocomplete="off" />
+
+      <label for="pembayaran">Metode Pembayaran:</label>
+      <select id="pembayaran" name="pembayaran" required>
+        <option value="" disabled selected>Pilih metode pembayaran</option>
+        <option value="QRIS">QRIS</option>
+        <option value="Cash">Cash (Tunai)</option>
+      </select>
+
+      <label for="diskon">Diskon (%):</label>
+      <input type="text" id="diskon" name="diskon" placeholder="Masukkan diskon jika ada, misal 10" pattern="^\d{1,2}$" title="Masukkan angka 0-99" autocomplete="off" />
+
+      <div class="form-btns">
+        <button type="button" class="btn-cancel" onclick="kembaliKeBeranda()">
+          <i class="fas fa-arrow-left"></i> Kembali
+        </button>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> Submit
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- QRIS Checkout -->
+  <div id="qrisCheckout" aria-live="polite" aria-labelledby="qrisCheckoutTitle" role="region">
+    <h2 id="qrisCheckoutTitle"><i class="fas fa-qrcode"></i> Scan QRIS untuk Pembayaran</h2>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/QR_code_icon.svg/2048px-QR_code_icon.svg.png" alt="QRIS QR Code" aria-describedby="qrisNote" />
+    <p id="qrisNote">
+      Scan QR Code di atas menggunakan aplikasi dompet digital Anda untuk melakukan pembayaran.
+    </p>
+    <div class="form-btns">
+      <button class="btn-cancel" onclick="kembaliKeBeranda()">
+        <i class="fas fa-times"></i> Batal
+      </button>
+    </div>
+  </div>
+
+  <!-- Daftar Pesanan -->
+  <div id="ordersList" aria-live="polite" aria-labelledby="ordersListTitle" role="region">
+    <h2 id="ordersListTitle"><i class="fas fa-clipboard-list"></i> Daftar Pesanan</h2>
+    <ul id="listItems" tabindex="0" aria-label="Daftar pesanan pelanggan">
+      <!-- List pesanan muncul di sini -->
+    </ul>
+  </div>
+
+  <footer>
+    <i class="fas fa-leaf"></i> &copy; Es teh Cleo
+  </footer>
+
+  <!-- Link ke JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
